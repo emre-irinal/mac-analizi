@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satranç Maç Analizi</title>
+  <link rel="stylesheet" href="analiz.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#5d9a32">
+  <link rel="icon" href="ikonlar/48.png">
+  <link rel="apple-touch-icon" href="ikonlar/192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <header class="ust">
+    <div class="marka">♞ Maç Analizi</div>
+    <form id="form" class="form">
+      <label>chess.com kullanıcı adı
+        <input id="kullanici" required autocomplete="off" spellcheck="false" placeholder="örnek: emre123">
+      </label>
+      <label>Dönem
+        <select id="donem">
+          <option value="1">Son 1 ay</option>
+          <option value="3" selected>Son 3 ay</option>
+          <option value="6">Son 6 ay</option>
+          <option value="12">Son 12 ay</option>
+          <option value="0">Tümü</option>
+        </select>
+      </label>
+      <label>Zaman
+        <select id="zamanFiltre">
+          <option value="">Hepsi</option>
+          <option value="bullet">Bullet</option>
+          <option value="blitz">Blitz</option>
+          <option value="rapid">Rapid</option>
+          <option value="daily">Günlük</option>
+        </select>
+      </label>
+      <label class="kutu"><input type="checkbox" id="sadecePuanli"> Sadece puanlı</label>
+      <button type="submit" id="getir">Maçları getir</button>
+    </form>
+    <div id="durum" class="durum" role="status"></div>
+  </header>
+
+  <nav class="sekmeler" id="sekmeler" hidden>
+    <button data-sekme="genel" class="aktif">Genel bakış</button>
+    <button data-sekme="acilis">Açılışlar</button>
+    <button data-sekme="motor">Hamle analizi</button>
+    <button data-sekme="zaman">Zaman ve alışkanlıklar</button>
+    <button data-sekme="rakip">Rakipler</button>
+    <button data-sekme="maclar">Maçlar</button>
+  </nav>
+
+  <main>
+    <section id="bos" class="bos">
+      <h1>chess.com maçlarını analiz et</h1>
+      <p>Kullanıcı adını yaz ve <b>Maçları getir</b>'e bas. Maçlar chess.com'un herkese açık arayüzünden çekilir; şifre gerekmez.</p>
+      <p>Hamle analizi için Stockfish motoru eklentinin içinde, bilgisayarında çalışır.</p>
+      <details>
+        <summary>Tek bir maçı linkiyle aç</summary>
+        <p class="not">chess.com'da (uygulamada da) maçın Paylaş menüsünden linki kopyalayıp buraya yapıştır. Yukarıya kullanıcı adını da yazmış olman gerekir.</p>
+        <input id="macLinki" type="url" placeholder="https://www.chess.com/game/live/123456789" style="width:100%">
+        <p><button id="linkAc" type="button">Maçı aç ve analiz et</button></p>
+      </details>
+      <details>
+        <summary>Elinde PGN mi var? Tek maçı yapıştırarak analiz et</summary>
+        <textarea id="pgnKutusu" rows="8" placeholder="[Event &quot;Live Chess&quot;] ... 1. e4 e5 ..."></textarea>
+        <label>Benim rengim
+          <select id="pgnRenk"><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option></select>
+        </label>
+        <button id="pgnAnaliz" type="button">Bu maçı analiz et</button>
+      </details>
+    </section>
+
+    <section id="genel" class="sekme" hidden></section>
+    <section id="acilis" class="sekme" hidden></section>
+    <section id="motor" class="sekme" hidden></section>
+    <section id="zaman" class="sekme" hidden></section>
+    <section id="rakip" class="sekme" hidden></section>
+    <section id="maclar" class="sekme" hidden></section>
+    <section id="tekMac" class="sekme" hidden></section>
+  </main>
+
+  <script type="module" src="analiz.js"></script>
+</body>
+</html>

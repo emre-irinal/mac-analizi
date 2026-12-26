@@ -1,0 +1,16 @@
+{
+  "name": "Satranç Maç Analizi",
+  "short_name": "Maç Analizi",
+  "description": "chess.com maçlarını açılış, hamle ve zaman olarak analiz eder.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d1c1a",
+  "theme_color": "#5d9a32",
+  "icons": [
+    { "src": "ikonlar/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonlar/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonlar/512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

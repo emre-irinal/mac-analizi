@@ -1,5 +1,5 @@
 // Uygulamanın dosyalarını önbelleğe alır; chess.com verisi her zaman internetten gelir.
-const SURUM = "mac-analizi-v1";
+const SURUM = "mac-analizi-v2";
 const DOSYALAR = [
   "./", "index.html", "analiz.css", "analiz.js", "manifest.webmanifest",
   "lib/chess.js", "lib/istatistik.js", "lib/macAnalizi.js", "lib/motor.js",

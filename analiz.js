@@ -451,7 +451,8 @@ function baglaKritikler(kok) {
 }
 
 // ---------- Tek maç görünümü ----------
-const TASLAR = { wk: "♔", wq: "♕", wr: "♖", wb: "♗", wn: "♘", wp: "♙", bk: "♚", bq: "♛", br: "♜", bb: "♝", bn: "♞", bp: "♟" };
+const DOLU = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+const TASLAR = Object.fromEntries(["w", "b"].flatMap((r) => Object.entries(DOLU).map(([t, g]) => [r + t, g + "\uFE0E"])));
 
 async function tekMacAc(mac, konum = 0) {
   S.tekMac = { mac, analiz: S.analizler.get(mac.id) || null, konum };
@@ -645,8 +646,14 @@ function tahtaCiz() {
 
   // Liste seçimi ve grafik imleci
   document.querySelectorAll("#hamleListesi button").forEach((b) => b.classList.toggle("secili", +b.dataset.hamle === konum - 1));
-  const secili = document.querySelector("#hamleListesi button.secili");
-  if (secili) secili.scrollIntoView({ block: "nearest" });
+  // Sayfayı kaydırmadan, yalnızca hamle listesinin kendi içinde seçili hamleyi görünür tut
+  const liste = document.getElementById("hamleListesi");
+  const secili = liste && liste.querySelector("button.secili");
+  if (secili && liste.scrollHeight > liste.clientHeight) {
+    const ust = secili.offsetTop - liste.offsetTop;
+    if (ust < liste.scrollTop) liste.scrollTop = ust;
+    else if (ust + secili.offsetHeight > liste.scrollTop + liste.clientHeight) liste.scrollTop = ust + secili.offsetHeight - liste.clientHeight;
+  }
   const im = document.getElementById("grafikImlec");
   if (im && a) { const xx = (konum / (a.puanlar.length - 1 || 1)) * 600; im.setAttribute("x1", xx); im.setAttribute("x2", xx); }
 }

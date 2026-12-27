@@ -451,8 +451,8 @@ function baglaKritikler(kok) {
 }
 
 // ---------- Tek maç görünümü ----------
-const DOLU = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
-const TASLAR = Object.fromEntries(["w", "b"].flatMap((r) => Object.entries(DOLU).map(([t, g]) => [r + t, g + "\uFE0E"])));
+const TAS_ADI = { wk: "Beyaz şah", wq: "Beyaz vezir", wr: "Beyaz kale", wb: "Beyaz fil", wn: "Beyaz at", wp: "Beyaz piyon",
+  bk: "Siyah şah", bq: "Siyah vezir", br: "Siyah kale", bb: "Siyah fil", bn: "Siyah at", bp: "Siyah piyon" };
 
 async function tekMacAc(mac, konum = 0) {
   S.tekMac = { mac, analiz: S.analizler.get(mac.id) || null, konum };
@@ -615,12 +615,12 @@ function tahtaCiz() {
       const kare = "abcdefgh"[c] + (8 - r);
       const tas = gosterTahta[r][c];
       const koyu = (r + c) % 2 === 1;
-      const sonMu = !oneri && son && (son.from === kare || son.to === kare);
+      const sonMu = son && (son.from === kare || son.to === kare); // oynanan hamle: öneri gösterilirken de sarı
       const oneriMi = oneri && (oneri.slice(0, 2) === kare || oneri.slice(2, 4) === kare);
-      html += `<div class="kare ${koyu ? "k" : "a"}${sonMu ? " son" : ""}${oneriMi ? " oneri" : ""}">`;
+      html += `<div class="kare ${koyu ? "k" : "a"}${oneriMi ? " oneri" : sonMu ? " son" : ""}">`;
       if (c === sutunlar[0]) html += `<span class="koord s">${8 - r}</span>`;
       if (r === satirlar[7]) html += `<span class="koord h">${"abcdefgh"[c]}</span>`;
-      if (tas) html += `<span class="tas ${tas.color}">${TASLAR[tas.color + tas.type]}</span>`;
+      if (tas) html += `<span class="tas ${tas.color}${tas.type}" role="img" aria-label="${TAS_ADI[tas.color + tas.type]}"></span>`;
       html += `</div>`;
     }
   }
@@ -639,7 +639,7 @@ function tahtaCiz() {
   if (buHamle) {
     const s = SINIF[buHamle.sinif];
     bilgi += ` — <b style="color:${s.renk}">${s.ad}</b> <span class="not">(${puanYaz(buHamle.puan)})</span>`;
-    if (oneri) bilgi += `<br>Daha iyisi <b>${esc(buHamle.enIyiSan)}</b> idi . Tahtada hamleden önceki pozisyon var; mavi kareler daha iyi hamleyi gösteriyor.`;
+    if (oneri) bilgi += `<br>Daha iyisi <b>${esc(buHamle.enIyiSan)}</b> idi . Tahtada hamleden önceki pozisyon var: sarı kareler oynanan hamle, mavi kareler daha iyisi.`;
   }
   if (!buHamle && sonrakiAnaliz && konum === 0) bilgi += "";
   $("#hamleBilgi").innerHTML = bilgi;
